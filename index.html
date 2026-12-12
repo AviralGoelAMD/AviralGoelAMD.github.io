@@ -415,7 +415,7 @@
         <div class="metric-card">
           <div class="metric-val">1.23–1.34&times;</div>
           <div class="metric-label">GDN / KDA Decode</div>
-          <div class="metric-sub">Geomean faster than AITER on plain decode (up to 1.65&times;).</div>
+          <div class="metric-sub">Geomean faster than AITER on MI355X plain decode (up to 1.65&times;).</div>
           <div class="metric-links">
             <a href="https://github.com/ROCm/rocm-libraries/pull/14353" target="_blank" rel="noopener">PR #14353 &rarr;</a>
           </div>
@@ -459,7 +459,7 @@
         </div>
         <div class="entry-org"><a href="https://github.com/ROCm/rocm-libraries/tree/develop/dnn-providers/hip-kernel-provider/rocke" target="_blank" rel="noopener">ROCm/rocKE</a>, AMD &middot; Remote</div>
         <ul class="bullets">
-          <li>Owned Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) inference kernels (decode/prefill) on MI355X and MI300X, beating AITER by 1.23&ndash;1.34&times; geomean on plain decode (1.07&times; fused, up to 1.65&times;).</li>
+          <li>Owned Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) inference kernels (decode/prefill) across MI300X and MI355X, beating AITER on MI355X by 1.23&ndash;1.34&times; geomean on plain decode (1.07&times; fused, up to 1.65&times;).</li>
           <li>Accelerated FlashAttention/SDPA (GQA, sliding-window, paged-KV) on MI300X/MI355X via live CU dispatch (up to 14.6&times; decode throughput), 4-warp D256 prefill (14&ndash;15&times; lower latency), and paged-KV prefill (2.9&ndash;3.3&times;).</li>
           <li>Eliminated VGPR spills across AITER MI355X MXFP4 GEMM configs for DeepSeek-V3/R1, Kimi-K2, and Llama-3 (1.1&ndash;14.3&times; kernel speedup; 2.36&ndash;2.78&times; Llama-3.3-70B prefill in vLLM and SGLang).</li>
           <li>Optimized Qwen3.8-27B speculative-decode inference megakernels on MI355X (+4.1% served throughput) and fixed a cross-XCD L2 cache coherence race.</li>
