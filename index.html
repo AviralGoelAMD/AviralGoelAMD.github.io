@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aviral Goel — Sr. Performance Engineer</title>
   <meta name="description" content="Resume of Aviral Goel — Sr. Performance Engineer specializing in GPU kernels, FlashAttention, linear attention (GDN/KDA), quantized GEMM, and LLM inference on AMD ROCm." />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('resume-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
   <style>
     :root {
       --page-bg: #f6f8fa;
@@ -17,18 +25,16 @@
       --bar-bg: rgba(255, 255, 255, 0.92);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --page-bg: #0d1117;
-        --sheet-bg: #161b22;
-        --ink: #e6edf3;
-        --muted: #9ca3af;
-        --rule: #30363d;
-        --accent: #58a6ff;
-        --chip-bg: #21262d;
-        --bar-bg: rgba(22, 27, 34, 0.92);
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
-      }
+    :root[data-theme="dark"] {
+      --page-bg: #0d1117;
+      --sheet-bg: #161b22;
+      --ink: #e6edf3;
+      --muted: #9ca3af;
+      --rule: #30363d;
+      --accent: #58a6ff;
+      --chip-bg: #21262d;
+      --bar-bg: rgba(22, 27, 34, 0.92);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     html { -webkit-font-smoothing: antialiased; }
@@ -216,6 +222,7 @@
     <div class="topbar-inner">
       <span class="topbar-title">aviralgoelamd.github.io</span>
       <div class="actions">
+        <button id="theme-toggle" class="btn" type="button" style="cursor:pointer;font-family:inherit;" aria-label="Toggle dark or light theme">Theme</button>
         <a class="btn" href="https://github.com/AviralGoelAMD" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/goelaviral" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="AviralGoel_Resume.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -339,5 +346,21 @@
       </section>
     </article>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function sync() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀ Light' : '☾ Dark';
+      }
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('resume-theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
 </body>
 </html>
