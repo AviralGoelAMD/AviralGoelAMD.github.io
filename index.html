@@ -335,9 +335,34 @@
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--accent); }
 
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 15px 16px;
+    }
+    .principle-card h3 {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .principle-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     @media (max-width: 780px) {
       .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principles { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
@@ -370,7 +395,7 @@
       <h1>Aviral Goel</h1>
       <p class="subtitle">GPU Kernels, LLM Inference &amp; AI-Driven Performance Engineering</p>
       <p class="summary">
-        GPU Performance &amp; Kernel Engineer specializing in LLM inference and end-to-end model acceleration on AMD accelerators. My day-to-day spans tracking newly released model architectures, authoring high-performance attention, linear-attention, and quantized GEMM kernels, profiling hardware counters and ISA to eliminate bottlenecks, and landing measurable speedups in serving frameworks like vLLM, SGLang, and PyTorch. Beyond individual kernels, I build agentic AI profiling and static-analysis tools, curate internal optimization knowledge bases, and give technical talks on AI-driven optimization workflows to multiply team velocity.
+        Accelerating LLM inference end to end on AMD GPUs &mdash; from low-level attention and quantized GEMM kernels to serving frameworks and AI-driven optimization tooling.
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="AviralGoel_Resume.pdf" download="AviralGoel_Resume.pdf">Download Resume (PDF)</a>
@@ -408,6 +433,28 @@
         </div>
       </div>
     </div>
+
+    <section id="approach" aria-label="Engineering principles">
+      <h2>How I Work</h2>
+      <div class="principles">
+        <div class="principle-card">
+          <h3>Measure First, Never Guess</h3>
+          <p>Profile hardware counters and ISA before touching code; validate with cold-memory paired A/B tests and correctness gates, and drop ideas that do not hold up on silicon.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Solve Patterns, Not One-Offs</h3>
+          <p>When a bottleneck repeats across kernels, build static analysis, agentic profiling tools, or automated sweeps so the fix scales across whole operator families.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Pick the Highest-Leverage Path</h3>
+          <p>Unify shared kernel emitters, reuse proven compute schedules, or fix spilling configs before rewriting code from scratch.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Teach and Multiply the Team</h3>
+          <p>Turn hard-won findings into interactive visual explainers, shared ISA checklists, automated PR reviews, and technical talks on AI-driven workflows.</p>
+        </div>
+      </div>
+    </section>
 
     <section aria-label="Selected performance highlights">
       <h2>Selected Impact</h2>
