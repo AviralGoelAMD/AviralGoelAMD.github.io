@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aviral Goel — Sr. Performance Engineer</title>
-  <meta name="description" content="Resume of Aviral Goel — Sr. Performance Engineer specializing in GPU kernels, FlashAttention, linear attention (GDN/KDA), quantized GEMM, and LLM inference on AMD ROCm." />
+  <title>Aviral Goel — GPU Performance &amp; Kernel Engineer</title>
+  <meta name="description" content="Aviral Goel — Sr. Performance Engineer specializing in GPU kernels, FlashAttention, linear attention (GDN/KDA), quantized GEMM, LLM inference, and AI-driven optimization tooling." />
   <script>
     (function () {
       var saved = null;
@@ -15,66 +15,78 @@
   </script>
   <style>
     :root {
-      --page-bg: #f6f8fa;
-      --sheet-bg: #ffffff;
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --card: #ffffff;
       --ink: #111827;
       --muted: #4b5563;
-      --rule: #d1d5db;
+      --border: #e5e7eb;
       --accent: #0969da;
-      --chip-bg: #f3f4f6;
-      --bar-bg: rgba(255, 255, 255, 0.92);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+      --accent-soft: #eff6ff;
+      --nav-bg: rgba(255, 255, 255, 0.88);
     }
     :root[data-theme="dark"] {
-      --page-bg: #0d1117;
-      --sheet-bg: #161b22;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --card: #161b22;
       --ink: #e6edf3;
-      --muted: #9ca3af;
-      --rule: #30363d;
+      --muted: #8b949e;
+      --border: #30363d;
       --accent: #58a6ff;
-      --chip-bg: #21262d;
-      --bar-bg: rgba(22, 27, 34, 0.92);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --nav-bg: rgba(13, 17, 23, 0.88);
     }
     * { box-sizing: border-box; }
-    html { -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
-      background: var(--page-bg);
+      background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.55;
+      font-size: 15.5px;
+      line-height: 1.6;
     }
+
+    /* Sticky navigation */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      backdrop-filter: blur(8px);
-      background: var(--bar-bg);
-      border-bottom: 1px solid var(--rule);
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
     }
-    .actions {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
       flex-wrap: wrap;
     }
+    .nav-links a.nav-item {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a.nav-item:hover { color: var(--ink); }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -82,12 +94,14 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 6px;
-      border: 1px solid var(--rule);
+      font-family: inherit;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
       color: var(--ink);
-      background: var(--sheet-bg);
-      transition: border-color 0.15s ease, transform 0.1s ease;
+      background: var(--card);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .btn:hover { border-color: var(--accent); }
     .btn.primary {
@@ -97,255 +111,412 @@
     }
     .btn.primary:hover { opacity: 0.92; }
 
-    .wrap {
-      max-width: 860px;
-      margin: 26px auto 48px;
-      padding: 0 16px;
+    /* Layout container */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
     }
-    article.sheet {
-      background: var(--sheet-bg);
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-      padding: 40px 44px;
+
+    /* Hero */
+    .hero { padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    header.resume-head {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    header.resume-head h1 {
+    .hero h1 {
       margin: 0 0 8px;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 36px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
-    .contact {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 14px;
+    .hero .subtitle {
+      margin: 0 0 18px;
+      font-size: 17px;
       color: var(--muted);
     }
-    .contact a {
+    .hero .summary {
+      margin: 0 0 22px;
+      max-width: 780px;
       color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--rule);
     }
-    .contact a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
-    section { margin-top: 22px; }
+    /* Day-to-day workflow strip */
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 12px;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .step-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Section chrome */
+    section { padding: 32px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; padding-bottom: 12px; }
     section h2 {
-      margin: 0 0 10px;
-      padding-bottom: 4px;
+      margin: 0 0 18px;
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--muted);
-      border-bottom: 1.5px solid var(--rule);
     }
 
-    .skills {
+    /* Impact metric cards */
+    .metrics {
       display: grid;
-      gap: 5px;
-      font-size: 14.5px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
-    .skills strong { font-weight: 600; color: var(--ink); }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 15px;
+    }
+    .metric-val {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
 
-    .entry { margin-bottom: 16px; }
+    /* Experience & projects */
+    .entry { margin-bottom: 24px; }
     .entry:last-child { margin-bottom: 0; }
-    .entry-row {
+    .entry-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .entry-title {
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-    .entry-date {
-      font-size: 13.5px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .entry-sub {
-      font-size: 14px;
-      font-style: italic;
-      color: var(--muted);
-    }
-    .entry-sub a, .entry-title a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .entry-sub a:hover, .entry-title a:hover { text-decoration: underline; }
-    .entry-meta {
-      font-size: 13.5px;
-      font-weight: 400;
-      color: var(--muted);
-    }
+    .entry-title { font-size: 16.5px; font-weight: 700; }
+    .entry-date { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+    .entry-org { font-size: 14px; color: var(--muted); margin-top: 1px; }
+    .entry-org a, .project-card a { color: var(--accent); text-decoration: none; }
+    .entry-org a:hover, .project-card a:hover { text-decoration: underline; }
 
     ul.bullets {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       padding-left: 18px;
     }
-    ul.bullets li {
-      margin-bottom: 5px;
+    ul.bullets li { margin-bottom: 6px; font-size: 14.5px; }
+    ul.bullets li:last-child { margin-bottom: 0; }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .project-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .project-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .project-card p {
+      margin: 2px 0 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .project-card a.link {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Skills & Education */
+    .skills-list {
+      display: grid;
+      gap: 8px;
       font-size: 14.5px;
     }
-    ul.bullets li:last-child { margin-bottom: 0; }
+    .skills-list strong { color: var(--ink); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      background: var(--chip-bg);
-      padding: 1px 4px;
+      font-size: 0.88em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
-    @media (max-width: 640px) {
-      article.sheet { padding: 24px 20px; border-radius: 8px; }
-      header.resume-head h1 { font-size: 25px; }
-      .wrap { margin: 14px auto 32px; }
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
     }
-    @media print {
-      .topbar { display: none; }
-      body { background: #ffffff; color: #000000; }
-      .wrap { margin: 0; padding: 0; max-width: none; }
-      article.sheet { border: none; box-shadow: none; padding: 0; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 780px) {
+      .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .workflow { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 29px; }
+      .nav-links a.nav-item { display: none; }
     }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Resume actions">
+  <header class="topbar">
     <div class="topbar-inner">
-      <span class="topbar-title">aviralgoelamd.github.io</span>
-      <div class="actions">
-        <button id="theme-toggle" class="btn" type="button" style="cursor:pointer;font-family:inherit;" aria-label="Toggle dark or light theme">Theme</button>
+      <a class="brand" href="#top">Aviral Goel</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-item" href="#experience">Experience</a>
+        <a class="nav-item" href="#projects">Open Source</a>
+        <a class="nav-item" href="#skills">Skills</a>
+        <a class="nav-item" href="#education">Education</a>
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle dark or light theme">Theme</button>
+        <a class="btn primary" href="AviralGoel_Resume.pdf" download="AviralGoel_Resume.pdf">Download PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <span class="eyebrow">Sr. Performance Engineer · AMD ROCm</span>
+      <h1>Aviral Goel</h1>
+      <p class="subtitle">GPU Kernels, LLM Inference &amp; AI-Driven Performance Engineering</p>
+      <p class="summary">
+        GPU Performance &amp; Kernel Engineer specializing in LLM inference and end-to-end model acceleration on AMD accelerators. My day-to-day spans tracking newly released model architectures, authoring high-performance attention, linear-attention, and quantized GEMM kernels, profiling hardware counters and ISA to eliminate bottlenecks, and landing measurable speedups in serving frameworks like vLLM, SGLang, and PyTorch. Beyond individual kernels, I build agentic AI profiling and static-analysis tools, curate internal optimization knowledge bases, and give technical talks on AI-driven optimization workflows to multiply team velocity.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="AviralGoel_Resume.pdf" download="AviralGoel_Resume.pdf">Download Resume (PDF)</a>
+        <a class="btn" href="AviralGoel_Resume.pdf" target="_blank" rel="noopener">View PDF</a>
         <a class="btn" href="https://github.com/AviralGoelAMD" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/goelaviral" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="AviralGoel_Resume.pdf" target="_blank" rel="noopener">View PDF</a>
-        <a class="btn primary" href="AviralGoel_Resume.pdf" download="AviralGoel_Resume.pdf">Download PDF</a>
+        <a class="btn" href="mailto:aviralgoel2410@gmail.com">Email</a>
+      </div>
+
+      <div class="workflow" aria-label="Day-to-day engineering workflow">
+        <div class="step">
+          <div class="step-num">01 · Discover</div>
+          <div class="step-title">Track New Models</div>
+          <div class="step-desc">Analyze emerging LLM &amp; linear-attention architectures early.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02 · Build</div>
+          <div class="step-title">Author Kernels</div>
+          <div class="step-desc">Implement attention, GDN/KDA, and quantized GEMM kernels.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03 · Profile</div>
+          <div class="step-title">Cut Bottlenecks</div>
+          <div class="step-desc">Inspect counters, ISA, spills, and LDS conflicts on silicon.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">04 · Integrate</div>
+          <div class="step-title">Ship to Frameworks</div>
+          <div class="step-desc">Land verified end-to-end gains in vLLM, SGLang &amp; PyTorch.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">05 · Scale</div>
+          <div class="step-title">AI Tools &amp; Talks</div>
+          <div class="step-desc">Build agentic analysis tools, playbooks, and team talks.</div>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <div class="wrap">
-    <article class="sheet">
-      <header class="resume-head">
-        <h1>Aviral Goel</h1>
-        <div class="contact">
-          <a href="tel:2134217134">213-421-7134</a>
-          <a href="mailto:aviralgoel2410@gmail.com">aviralgoel2410@gmail.com</a>
-          <a href="https://linkedin.com/in/goelaviral" target="_blank" rel="noopener">linkedin.com/in/goelaviral</a>
-          <a href="https://github.com/AviralGoelAMD" target="_blank" rel="noopener">github.com/AviralGoelAMD</a>
+    <section aria-label="Selected performance highlights">
+      <h2>Selected Impact</h2>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">1.23–1.34&times;</div>
+          <div class="metric-label">GDN / KDA Decode</div>
+          <div class="metric-sub">Geomean faster than AITER on plain decode (up to 1.65&times;).</div>
         </div>
-      </header>
-
-      <section>
-        <h2>Technical Skills</h2>
-        <div class="skills">
-          <div><strong>Languages &amp; IR:</strong> C++, C, Python, HIP, CUDA, AMDGPU ISA, LLVM IR, Bash, CMake</div>
-          <div><strong>GPU Libraries:</strong> composable_kernel, rocKE, AITER, Triton, FlyDSL, HipKittens, PyTorch, vLLM, SGLang</div>
-          <div><strong>Profiling &amp; Tools:</strong> rocprofv3, llvm-objdump, rocgdb, Nsight, RenderDoc, Docker, Slurm, Git</div>
+        <div class="metric-card">
+          <div class="metric-val">Up to 14.6&times;</div>
+          <div class="metric-label">FlashAttention / SDPA</div>
+          <div class="metric-sub">MI300X decode throughput; 14–15&times; lower D256 latency.</div>
         </div>
-      </section>
-
-      <section>
-        <h2>Experience</h2>
-
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">Sr. Performance Engineer</span>
-            <span class="entry-date">Jun 2026 &ndash; Present</span>
-          </div>
-          <div class="entry-row">
-            <span class="entry-sub"><a href="https://github.com/ROCm/rocm-libraries/tree/develop/dnn-providers/hip-kernel-provider/rocke" target="_blank" rel="noopener">ROCm/rocKE</a>, AMD</span>
-            <span class="entry-sub">Remote</span>
-          </div>
-          <ul class="bullets">
-            <li>Owned Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) inference kernels (decode/prefill) on MI355X and MI300X, beating AITER by 1.23&ndash;1.34&times; geomean on plain decode (1.07&times; fused, up to 1.65&times;).</li>
-            <li>Accelerated FlashAttention/SDPA (GQA, sliding-window, paged-KV) on MI300X/MI355X via live CU dispatch (up to 14.6&times; decode throughput), 4-warp D256 prefill (14&ndash;15&times; lower latency), and paged-KV prefill (2.9&ndash;3.3&times;).</li>
-            <li>Eliminated VGPR spills across AITER MI355X MXFP4 GEMM configs for DeepSeek-V3/R1, Kimi-K2, and Llama-3 (1.1&ndash;14.3&times; kernel speedup; 2.36&ndash;2.78&times; Llama-3.3-70B prefill in vLLM and SGLang).</li>
-            <li>Optimized Qwen3.8-27B speculative-decode inference megakernels on MI355X (+4.1% served throughput) and fixed a cross-XCD L2 cache coherence race.</li>
-            <li>Built agentic AI profiling and static-analysis tools to pinpoint bottlenecks across any GPU kernel instead of hand-tuning one at a time, uplifting 97 MI355X shapes across 4 operator families.</li>
-            <li>Accelerated team velocity by building an internal GPU optimization knowledge base, a GitHub Actions AI PR-review engine backed by a 104-item ISA checklist, and technical talks on AI-driven kernel optimization.</li>
-          </ul>
+        <div class="metric-card">
+          <div class="metric-val">2.36–2.78&times;</div>
+          <div class="metric-label">MXFP4 LLM Prefill</div>
+          <div class="metric-sub">Llama-3.3-70B in vLLM &amp; SGLang via spill elimination.</div>
         </div>
-
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">GPU Kernel Engineer</span>
-            <span class="entry-date">Jan 2025 &ndash; Jun 2026</span>
-          </div>
-          <div class="entry-row">
-            <span class="entry-sub"><a href="https://github.com/ROCm/rocm-libraries/tree/develop/projects/composablekernel" target="_blank" rel="noopener">ROCm/composable_kernel</a>, AMD</span>
-            <span class="entry-sub">Remote</span>
-          </div>
-          <ul class="bullets">
-            <li>Redesigned composable_kernel's LDS store API to hoist swizzle coordinate math out of GEMM hot loops, delivering +15% average throughput on MI355X and +6.2% on MI300X across 86 LLM shapes.</li>
-            <li>Removed a redundant barrier in the CompV4 GEMM pipeline (+5.7% average, up to +18% on MI300X) and tuned gfx950 schedule hints, lifting MFMA utilization from 63.0% to 67.8%.</li>
-            <li>Built block-scale quantized GEMM (AQuant/BQuant/ABQuantGrouped with split-K and <code>pk_int4_t</code>) and Multi-D persistent Grouped GEMM pipelines across FP16, BF16, and FP8.</li>
-            <li>Enabled next-gen gfx1250/MI450 primitives including multicast async-to-LDS wrappers, coalesced <code>ScaleBlockSize=16</code> MX GEMM pipelines, and bf16-output WMMA instructions.</li>
-          </ul>
+        <div class="metric-card">
+          <div class="metric-val">+15% avg</div>
+          <div class="metric-label">CK GEMM Throughput</div>
+          <div class="metric-sub">Across 86 LLM fp16 GEMM shapes on MI355X (0 regressions).</div>
         </div>
+      </div>
+    </section>
 
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">GPU Software Intern</span>
-            <span class="entry-date">May 2024 &ndash; Dec 2024</span>
-          </div>
-          <div class="entry-row">
-            <span class="entry-sub">Samsung Semiconductor, SARC/ACL</span>
-            <span class="entry-sub">San Jose, CA</span>
-          </div>
-          <ul class="bullets">
-            <li>Designed a Vulkan layer for automated subpass tracking and classification, analyzing 100+ subpasses across mobile GPU workloads to surface rendering bottlenecks.</li>
-            <li>Characterized shader and pipeline overhead on the AMD RDNA-based Xclipse GPU to guide driver optimizations.</li>
-          </ul>
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Sr. Performance Engineer</span>
+          <span class="entry-date">Jun 2026 &ndash; Present</span>
         </div>
-      </section>
+        <div class="entry-org"><a href="https://github.com/ROCm/rocm-libraries/tree/develop/dnn-providers/hip-kernel-provider/rocke" target="_blank" rel="noopener">ROCm/rocKE</a>, AMD &middot; Remote</div>
+        <ul class="bullets">
+          <li>Owned Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) inference kernels (decode/prefill) on MI355X and MI300X, beating AITER by 1.23&ndash;1.34&times; geomean on plain decode (1.07&times; fused, up to 1.65&times;).</li>
+          <li>Accelerated FlashAttention/SDPA (GQA, sliding-window, paged-KV) on MI300X/MI355X via live CU dispatch (up to 14.6&times; decode throughput), 4-warp D256 prefill (14&ndash;15&times; lower latency), and paged-KV prefill (2.9&ndash;3.3&times;).</li>
+          <li>Eliminated VGPR spills across AITER MI355X MXFP4 GEMM configs for DeepSeek-V3/R1, Kimi-K2, and Llama-3 (1.1&ndash;14.3&times; kernel speedup; 2.36&ndash;2.78&times; Llama-3.3-70B prefill in vLLM and SGLang).</li>
+          <li>Optimized Qwen3.8-27B speculative-decode inference megakernels on MI355X (+4.1% served throughput) and fixed a cross-XCD L2 cache coherence race.</li>
+          <li>Built agentic AI profiling and static-analysis tools to pinpoint bottlenecks across any GPU kernel instead of hand-tuning one at a time, uplifting 97 MI355X shapes across 4 operator families.</li>
+          <li>Accelerated team velocity by building an internal GPU optimization knowledge base, a GitHub Actions AI PR-review engine backed by a 104-item ISA checklist, and technical talks on AI-driven kernel optimization.</li>
+        </ul>
+      </div>
 
-      <section>
-        <h2>Open Source &amp; Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">GPU Kernel Engineer</span>
+          <span class="entry-date">Jan 2025 &ndash; Jun 2026</span>
+        </div>
+        <div class="entry-org"><a href="https://github.com/ROCm/rocm-libraries/tree/develop/projects/composablekernel" target="_blank" rel="noopener">ROCm/composable_kernel</a>, AMD &middot; Remote</div>
+        <ul class="bullets">
+          <li>Redesigned composable_kernel's LDS store API to hoist swizzle coordinate math out of GEMM hot loops, delivering +15% average throughput on MI355X and +6.2% on MI300X across 86 LLM shapes.</li>
+          <li>Removed a redundant barrier in the CompV4 GEMM pipeline (+5.7% average, up to +18% on MI300X) and tuned gfx950 schedule hints, lifting MFMA utilization from 63.0% to 67.8%.</li>
+          <li>Built block-scale quantized GEMM (AQuant/BQuant/ABQuantGrouped with split-K and <code>pk_int4_t</code>) and Multi-D persistent Grouped GEMM pipelines across FP16, BF16, and FP8.</li>
+          <li>Enabled next-gen gfx1250/MI450 primitives including multicast async-to-LDS wrappers, coalesced <code>ScaleBlockSize=16</code> MX GEMM pipelines, and bf16-output WMMA instructions.</li>
+        </ul>
+      </div>
 
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">HipKittens Epilogue Fusion (HazyResearch) <span class="entry-meta">| <em>HIP, CDNA4</em> | <a href="https://github.com/HazyResearch/HipKittens/pull/96" target="_blank" rel="noopener">PR #96</a></span></span>
-            <span class="entry-date">Apr 2026 &ndash; Dec 2026</span>
-          </div>
-          <ul class="bullets">
-            <li>Merged templated bf16 GEMM with 12 fused epilogues (0 spills, 1.16&ndash;1.55&times; full Llama layer vs. <code>torch.compile</code> on MI355X) and patched a <code>gqa_causal</code> softmax bug cutting Llama-3.1-8B error from 300 to 3.9e-3.</li>
-          </ul>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">GPU Software Intern</span>
+          <span class="entry-date">May 2024 &ndash; Dec 2024</span>
+        </div>
+        <div class="entry-org">Samsung Semiconductor, SARC/ACL &middot; San Jose, CA</div>
+        <ul class="bullets">
+          <li>Designed a Vulkan layer for automated subpass tracking and classification, analyzing 100+ subpasses across mobile GPU workloads to surface rendering bottlenecks.</li>
+          <li>Characterized shader and pipeline overhead on the AMD RDNA-based Xclipse GPU to guide driver optimizations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Open Source &amp; Demos</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>HipKittens Epilogue Fusion</h3>
+          <div class="project-tag">HIP · CDNA4 · HazyResearch</div>
+          <p>Merged templated bf16 GEMM with 12 fused epilogues (0 spills, 1.16&ndash;1.55&times; full Llama layer vs. <code>torch.compile</code> on MI355X) and patched a <code>gqa_causal</code> softmax bug cutting Llama-3.1-8B error from 300 to 3.9e-3.</p>
+          <a class="link" href="https://github.com/HazyResearch/HipKittens/pull/96" target="_blank" rel="noopener">View PR #96 &rarr;</a>
         </div>
 
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">GPU Kernel Repository <span class="entry-meta">| <em>CUDA, HIP</em> | <a href="https://github.com/aviralgoel/hip_kernels" target="_blank" rel="noopener">GitHub</a></span></span>
-            <span class="entry-date">Jan 2026 &ndash; Present</span>
-          </div>
-          <ul class="bullets">
-            <li>Authored 50+ HIP GPU kernels for reductions, online softmax, and activations; ranked 99th percentile on LeetGPU.</li>
-          </ul>
+        <div class="project-card">
+          <h3>GPU Kernel Repository</h3>
+          <div class="project-tag">CUDA · HIP · LeetGPU</div>
+          <p>Authored 50+ HIP GPU kernels covering parallel reductions, online softmax, activations, and memory access patterns; ranked in the 99th percentile on LeetGPU.</p>
+          <a class="link" href="https://github.com/aviralgoel/hip_kernels" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </div>
-      </section>
 
-      <section>
-        <h2>Education</h2>
-        <div class="entry">
-          <div class="entry-row">
-            <span class="entry-title">University of Southern California</span>
-            <span class="entry-date">Los Angeles, CA</span>
-          </div>
-          <div class="entry-row">
-            <span class="entry-sub">Master of Science in Computer Science</span>
-            <span class="entry-sub">May 2024</span>
-          </div>
+        <div class="project-card">
+          <h3>MI355X Optimization Demos</h3>
+          <div class="project-tag">AITER · MXFP4 · Interactive Replay</div>
+          <p>Side-by-side interactive replay of real MI355X checkpoint timings showing 1.1&ndash;14.3&times; MXFP4 GEMM and 2.36&ndash;2.78&times; Llama-3.3-70B prefill speedups from VGPR spill elimination.</p>
+          <a class="link" href="https://aviralgoelamd.github.io/dashboard/" target="_blank" rel="noopener">Open Demo &rarr;</a>
         </div>
-      </section>
-    </article>
-  </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>Languages &amp; IR:</strong> C++, C, Python, HIP, CUDA, AMDGPU ISA, LLVM IR, Bash, CMake</div>
+        <div><strong>GPU Libraries:</strong> composable_kernel, rocKE, AITER, Triton, FlyDSL, HipKittens, PyTorch, vLLM, SGLang</div>
+        <div><strong>Profiling &amp; Tools:</strong> rocprofv3, llvm-objdump, rocgdb, Nsight, RenderDoc, Docker, Slurm, Git</div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">University of Southern California</span>
+          <span class="entry-date">May 2024</span>
+        </div>
+        <div class="entry-org">Master of Science in Computer Science &middot; Los Angeles, CA</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Aviral Goel &middot; <a href="mailto:aviralgoel2410@gmail.com">aviralgoel2410@gmail.com</a> &middot; <a href="tel:2134217134">213-421-7134</a></span>
+    <span><a href="AviralGoel_Resume.pdf" download="AviralGoel_Resume.pdf">Download PDF Resume</a></span>
+  </footer>
+
   <script>
     (function () {
       var btn = document.getElementById('theme-toggle');
