@@ -271,7 +271,7 @@
     /* Projects grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
     .project-card {
@@ -504,14 +504,6 @@
           <p>Merged templated bf16 GEMM with 12 fused epilogues (0 spills, 1.16&ndash;1.55&times; full Llama layer vs. <code>torch.compile</code> on MI355X) and patched a <code>gqa_causal</code> softmax bug cutting Llama-3.1-8B error from 300 to 3.9e-3.</p>
           <a class="link" href="https://github.com/HazyResearch/HipKittens/pull/96" target="_blank" rel="noopener">View PR #96 &rarr;</a>
         </div>
-
-        <div class="project-card">
-          <h3>GPU Kernel Repository</h3>
-          <div class="project-tag">CUDA · HIP · LeetGPU</div>
-          <p>Authored 50+ HIP GPU kernels covering parallel reductions, online softmax, activations, and memory access patterns; ranked in the 99th percentile on LeetGPU.</p>
-          <a class="link" href="https://github.com/aviralgoel/hip_kernels" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </div>
-
         <div class="project-card">
           <h3>MI355X Optimization Demos</h3>
           <div class="project-tag">AITER · MXFP4 · Interactive Replay</div>
@@ -527,6 +519,16 @@
         <div><strong>Languages &amp; IR:</strong> C++, C, Python, HIP, CUDA, AMDGPU ISA, LLVM IR, Bash, CMake</div>
         <div><strong>GPU Libraries:</strong> composable_kernel, rocKE, AITER, Triton, FlyDSL, HipKittens, PyTorch, vLLM, SGLang</div>
         <div><strong>Profiling &amp; Tools:</strong> rocprofv3, llvm-objdump, rocgdb, Nsight, RenderDoc, Docker, Slurm, Git</div>
+      </div>
+    </section>
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Development of a Virtual Reality Simulation for Remote Controlled Container Crane Operator Training</span>
+          <span class="entry-date">2020</span>
+        </div>
+        <div class="entry-org"><strong>A. Goel</strong>, A. H. A. Al Tubi, A. A. Eltayeb &middot; <em>Journal of Student Research</em> &middot; <a href="https://www.researchgate.net/publication/347130928_Development_of_a_Virtual_Reality_Simulation_for_Remote_Controlled_Container_Crane_Operator_Training" target="_blank" rel="noopener">ResearchGate &rarr;</a></div>
       </div>
     </section>
 
